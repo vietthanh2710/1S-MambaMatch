@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1S-MambaMatch | Skin Lesion Segmentation</title>
+  <meta name="description" content="1S-MambaMatch: A semi-supervised and One-shot learning framework with Multi-input Visual State Space Model for skin lesion segmentation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <main>
+    <section class="hero hero-head">
+      <div class="hero-body">
+        <div class="container has-text-centered">
+          <h1 class="title is-2 publication-title">
+            1S-MambaMatch: A semi-supervised and One-shot learning framework with Multi-input Visual State Space Model for skin lesion segmentation
+          </h1>
+          <div class="publication-authors">
+            <span class="author-block">
+              <a href="https://github.com/vietthanh2710" target="_blank" rel="noopener">Viet-Thanh Nguyen</a>,
+            </span>
+            <span class="author-block">Gia-Bao Truong,</span>
+            <span class="author-block">
+              <a href="mailto:truong.phamvan@hust.edu.vn">Van-Truong Pham</a><sup>*</sup>,
+            </span>
+            <span class="author-block">
+              <a href="mailto:thao.tranthi@hust.edu.vn">Thi-Thao Tran</a><sup>*</sup>
+            </span>
+          </div>
+          <div class="publication-affiliations">
+            Department of Automation Engineering, School of Electrical and Electronic Engineering,<br>
+            Hanoi University of Science and Technology, Vietnam
+          </div>
+          <p class="corresponding-note"><sup>*</sup> Corresponding authors</p>
+          <p class="venue">
+            <em>Biomedical Signal Processing and Control</em>, Volume 119 (2026), Article 109875
+          </p>
+
+          <div class="publication-links">
+            <a class="button is-dark is-rounded" href="https://doi.org/10.1016/j.bspc.2026.109875" target="_blank" rel="noopener">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper</span>
+            </a>
+            <a class="button is-dark is-rounded" href="https://github.com/vietthanh2710/1S-MambaMatch" target="_blank" rel="noopener">
+              <span class="icon"><i class="fab fa-github"></i></span>
+              <span>Code</span>
+            </a>
+            <a class="button is-dark is-rounded" href="#bibtex">
+              <span class="icon"><i class="fas fa-quote-right"></i></span>
+              <span>Cite</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container is-max-desktop">
+        <figure class="image teaser">
+          <img src="static/images/teaser.jpg" alt="Overview of the 1S-MambaMatch framework and Multi-input Visual State Space (MIVSS) bottleneck">
+          <figcaption>
+            Overview of 1S-MambaMatch: one-shot support–query segmentation with a Multi-input Visual State Space (MIVSS) bottleneck, trained via weak-to-strong consistency on unlabeled images.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="content abstract">
+          <p>
+            Annotating skin lesions is costly, which limits fully supervised segmentation.
+            <strong>1S-MambaMatch</strong> combines one-shot learning with semi-supervised consistency regularization:
+            a Multi-input Visual State Space (MIVSS) bottleneck reinforces query features from a support image–mask pair,
+            while an Adaptive Self-supervised Loss learns from unlabeled data.
+            With only <strong>3.7M</strong> parameters, <strong>26.88&nbsp;ms</strong> inference, and <strong>79.5&nbsp;MB</strong> peak memory,
+            it reaches <strong>87.80%</strong> DSC on ISIC&nbsp;2018 (208 labels) and <strong>92.29%</strong> DSC on PH2 (16 labels) at 10% labels,
+            and <strong>89.09%</strong> / <strong>94.52%</strong> DSC at 50% labels.
+          </p>
+        </div>
+
+        <div class="highlight-grid">
+          <div class="highlight-card">
+            <div class="highlight-value">3.7M</div>
+            <div class="highlight-label">Parameters</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">26.88 ms</div>
+            <div class="highlight-label">Inference / image</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">79.5 MB</div>
+            <div class="highlight-label">Peak memory</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">87.80%</div>
+            <div class="highlight-label">DSC · ISIC 10% (208)</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">92.29%</div>
+            <div class="highlight-label">DSC · PH2 10% (16)</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-value">89.09% / 94.52%</div>
+            <div class="highlight-label">DSC · 50% labels</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Method</h2>
+        <p class="section-lead has-text-centered">
+          One support pair guides query segmentation through MIVSS; unlabeled images are trained with weak-to-strong consistency and an Adaptive Self-supervised Loss.
+        </p>
+
+        <figure class="image paper-figure">
+          <img src="static/images/fig2_overview.jpg" alt="Figure 2: Overview of the 1S-MambaMatch pipeline">
+          <figcaption>Fig. 2 — Framework overview: supervised one-shot path and self-supervised consistency path sharing an EMA teacher.</figcaption>
+        </figure>
+
+        <figure class="image paper-figure">
+          <img src="static/images/fig3_architecture.jpg" alt="Figure 3: U-shaped few-shot segmentation architecture">
+          <figcaption>Fig. 3 — U-shaped few-shot model with MIVSS at the bottleneck.</figcaption>
+        </figure>
+
+        <figure class="image paper-figure">
+          <img src="static/images/fig4_mivss.jpg" alt="Figure 4: Multi-input Visual State Space Model bottleneck">
+          <figcaption>Fig. 4 — MIVSS bottleneck and Interleaved Multi-input Selective Scan (IMI-SS).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Key Results</h2>
+        <p class="section-lead has-text-centered">
+          At 10% labels (208 ISIC&nbsp;2018 / 16 PH2 samples), 1S-MambaMatch leads compared methods;
+          at 50% labels it nearly matches full supervision (89.09% DSC ISIC, 94.52% DSC PH2).
+        </p>
+
+        <figure class="image paper-figure">
+          <img src="static/images/table3_isic.jpg" alt="Table 3: Quantitative results on ISIC 2018">
+          <figcaption>Table 3 — ISIC 2018: DSC / IoU at 10%, 25%, and 50% labeled data.</figcaption>
+        </figure>
+
+        <figure class="image paper-figure">
+          <img src="static/images/table4_ph2.jpg" alt="Table 4: Quantitative results on PH2">
+          <figcaption>Table 4 — PH2: DSC / IoU at 10%, 25%, and 50% labeled data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Qualitative Results</h2>
+        <p class="section-lead has-text-centered">
+          Predictions stay coherent under low label ratios and difficult lesions (hair, low contrast, irregular borders).
+        </p>
+
+        <figure class="image paper-figure">
+          <img src="static/images/fig6_isic_qual.jpg" alt="Figure 6: Qualitative comparison on ISIC 2018">
+          <figcaption>Fig. 6 — Qualitative comparison on ISIC 2018 (10% / 25% / 50% labels).</figcaption>
+        </figure>
+
+        <figure class="image paper-figure">
+          <img src="static/images/fig7_ph2_qual.jpg" alt="Figure 7: Qualitative comparison on PH2">
+          <figcaption>Fig. 7 — Qualitative comparison on PH2 (10% / 25% / 50% labels).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Efficiency</h2>
+        <p class="section-lead has-text-centered">
+          Compact footprint for a <code>3×192×256</code> input: <strong>3.686M</strong> params, <strong>3.527G</strong> FLOPs,
+          <strong>26.88&nbsp;ms</strong> (~37 FPS), <strong>79.5&nbsp;MB</strong> peak VRAM.
+        </p>
+
+        <figure class="image paper-figure figure-narrow">
+          <img src="static/images/table2_efficiency.jpg" alt="Table 2: Comparative inference efficiency">
+          <figcaption>Table 2 — Inference efficiency versus prior methods.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="bibtex">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">BibTeX</h2>
+        <pre class="bibtex"><code>@article{nguyen20261smambamatch,
+  title   = {1S-MambaMatch: A semi-supervised and One-shot learning framework with Multi-input Visual State Space Model for skin lesion segmentation},
+  author  = {Nguyen, Viet-Thanh and Truong, Gia-Bao and Pham, Van-Truong and Tran, Thi-Thao},
+  journal = {Biomedical Signal Processing and Control},
+  volume  = {119},
+  pages   = {109875},
+  year    = {2026},
+  doi     = {10.1016/j.bspc.2026.109875},
+  publisher = {Elsevier}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p>
+        Project page for
+        <a href="https://doi.org/10.1016/j.bspc.2026.109875" target="_blank" rel="noopener">1S-MambaMatch</a>
+        ·
+        <a href="https://github.com/vietthanh2710/1S-MambaMatch" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="footer-note">
+        Figures reproduced from the paper for non-commercial academic presentation.
+        Full text available via the DOI link (publisher copyright).
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

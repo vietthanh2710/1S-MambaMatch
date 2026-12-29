@@ -1,7 +1,9 @@
 # 1S-MambaMatch
 This is the official repository for the research "1S-MambaMatch: A Semi-supervised and One-shot Learning Framework with Multi-input Visual State Space Model for Skin Lesion Segmentation".
 
-> **[1S-MambaMatch: A semi-supervised and One-shot learning framework with Multi-input Visual State Space Model for skin lesion segmentation](https://www.sciencedirect.com/science/article/abs/pii/S1746809426004295)**</br>
+**Project page:** [https://vietthanh2710.github.io/1S-MambaMatch/](https://vietthanh2710.github.io/1S-MambaMatch/)
+
+> **[1S-MambaMatch: A semi-supervised and One-shot learning framework with Multi-input Visual State Space Model for skin lesion segmentation](https://doi.org/10.1016/j.bspc.2026.109875)**</br>
 > Viet-Thanh Nguyen, Gia-Bao Truong, Van-Truong Pham and Thi-Thao Tran</br>
 > *Biomedical Signal Processing and Control, Volume 119, Part B, 15 June 2026, 109875*
 
@@ -66,12 +68,14 @@ Outputs (checkpoints + a `last.pth`) go to `outputs/` by default.
 If you find this work useful, please consider citing:
 
 ```bibtex
-@article{nguyen2026mambamatch,
-  title   = {1S-MambaMatch: A Semi-supervised and One-shot Learning Framework with Multi-input Visual State Space Model for Skin Lesion Segmentation},
+@article{nguyen20261smambamatch,
+  title   = {1S-MambaMatch: A semi-supervised and One-shot learning framework with Multi-input Visual State Space Model for skin lesion segmentation},
   author  = {Nguyen, Viet-Thanh and Truong, Gia-Bao and Pham, Van-Truong and Tran, Thi-Thao},
   journal = {Biomedical Signal Processing and Control},
   volume  = {119},
   pages   = {109875},
   year    = {2026},
+  doi     = {10.1016/j.bspc.2026.109875},
   publisher = {Elsevier}
 }
+```
